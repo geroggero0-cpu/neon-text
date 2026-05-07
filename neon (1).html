@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Neon Text</title>
+<style>
+body {
+  margin:0;
+  background: transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+.text {
+  font-size: 90px;
+  color: #d46bff;
+  text-shadow:
+    0 0 10px #d46bff,
+    0 0 20px #a020f0,
+    0 0 40px #7a00cc;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="text" id="text">ДОНАТ НА ЕКРАН</div>
+
+<script>
+const phrases = [
+"ДОНАТ НА ЕКРАН",
+"МЕТРО ШОП",
+"НАШ ЧАТ",
+"ПОСИЛАННЯ В ОПИСІ"
+];
+
+let i = 0;
+setInterval(()=>{
+  i = (i+1)%phrases.length;
+  document.getElementById("text").innerText = phrases[i];
+}, 2500);
+</script>
+
+</body>
+</html>
